@@ -1,8 +1,8 @@
 local_backend: true
 
 backend:
-  name: github
-  repo: YOUR_GITHUB_USER/YOUR_REPO
+  name: proxy
+  proxy_url: 'http://localhost:8081/api/v1'
   branch: main
 
 media_folder: "public/images" # Emplacement où les fichiers seront stockés dans le dépôt

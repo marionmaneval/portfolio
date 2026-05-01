@@ -22,6 +22,3 @@ const pages = defineCollection({
 });
 
 export const collections = { artworks, pages };
-
-
-

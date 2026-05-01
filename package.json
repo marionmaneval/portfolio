@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=20"
   },
   "scripts": {
     "dev": "astro dev",
@@ -13,11 +13,11 @@
     "decap": "npx decap-server"
   },
   "dependencies": {
-    "@formkit/auto-animate": "^0.9.0",
+    "@formkit/auto-animate": "0.9",
     "@tailwindcss/vite": "^4.2.4",
-    "astro": "^6.1.8",
-    "daisyui": "^5.5.19",
-    "decap-cms-app": "^3.12.2",
-    "tailwindcss": "^4.2.4"
+    "astro": "4",
+    "daisyui": "5",
+    "decap-cms-app": "3",
+    "tailwindcss": "4"
   }
 }

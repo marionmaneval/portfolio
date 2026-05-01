@@ -3,6 +3,7 @@ import { getCurrentCategory } from "./urlparams"
 
 let cardsGrid: HTMLElement | null = null;
 let cardsCache: HTMLElement[] = [];
+let CARDS_INITIALIZED = false;
 
 function initializeAutoAnimate(){
     const grid = document.getElementById("artwork-grid");
@@ -11,12 +12,20 @@ function initializeAutoAnimate(){
 }
 
 function setupCardsCache(){
-    if (cardsGrid && cardsCache.length) return;
+    if (CARDS_INITIALIZED) return;
+    if (cardsGrid && cardsCache.length) {
+        CARDS_INITIALIZED=true; 
+        return;}
     cardsGrid = document.getElementById("artwork-grid");
-    if (!cardsGrid) return;
+    if (!cardsGrid) {
+        CARDS_INITIALIZED=true;
+        return;}
     cardsCache = Array.from(cardsGrid.querySelectorAll<HTMLElement>(".artwork-card"));
     cardsCache.forEach((cached_card)=>cached_card.classList.remove("hidden"));
     console.log(`Initialized cards cache with ${cardsCache.length} entries`);
+    if (cardsCache.length == 0) {
+        CARDS_INITIALIZED=true; 
+        return;}
     const category = getCurrentCategory();
     renderCards(category);
 }
