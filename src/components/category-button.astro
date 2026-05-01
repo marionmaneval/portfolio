@@ -1,0 +1,43 @@
+---
+import "../assets/app.css";
+
+const { slug = "" , is_link : isLinkArg = false} = Astro.props;
+const is_admin = slug === "admin";
+const is_link = is_admin ? true : isLinkArg;
+const base_classes = "py-1 px-2 category-button";
+const animation_class = "transition-all duration-500 hover:-translate-y-0.5";
+
+const id = `${slug}-button`;
+const href = is_admin ? "/admin/" : `/?category=${slug}`;
+---
+
+<li>
+    {is_link ? 
+    <a href={href}
+       id={id}
+       data-collapse-on-click="false"
+       data-category={slug}
+       class:list={[
+            base_classes, 
+            animation_class
+        ]}>{slug}</a>
+    :
+    <button  
+        class:list={[
+            base_classes,
+            animation_class
+        ]}
+        id={`${slug}-button`}
+        data-collapse-on-click="true"
+        data-category={slug}
+        type="button">{slug}</button> 
+    }
+</li>
+
+<style>
+    
+</style>
+
+<script>
+    import "../assets/js/buttons";
+</script>

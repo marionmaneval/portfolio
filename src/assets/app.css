@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+    themes: valentine --default;
+}
+/* Custom DaisyUI theme */
+@plugin "daisyui/theme" {
+  name: "valentine";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: oklch(0.9162 0.0341 35.9);
+  --color-base-200: oklch(0.85 0.0341 35.9);
+  --color-base-300: oklch(0.80 0.0341 35.9);
+  --color-base-content : oklch(0.3773 0.1313 18.48);
+  --color-primary: oklch(0.3638 0.1435 22.32);
+  --color-primary-content: oklch(0.9162 0.0341 35.9);
+  --color-secondary: oklch(0.2136 0.0867 341.89);
+  --color-secondary-content: oklch(0.9162 0.0341 35.9);
+  --color-neutral: oklch(0.3638 0.1435 22.32);
+  --color-neutral-content: oklch(0.9162 0.0341 35.9);
+  --color-accent: oklch(0.4533 0.1468 24.36);
+  --color-accent-content: oklch(0.9162 0.0341 35.9);
+}
+
+@font-face {
+    font-family: 'against';
+    src: url("/src/assets/fonts/against_regular.woff") format('woff'),
+         url("/src/assets/fonts/against_regular.ttf") format('truetype');
+}
+
+@font-face {
+    font-family: 'brogi';
+    src: url("/src/assets/fonts/brogi.woff") format('woff'),
+         url("/src/assets/fonts/brogi.ttf") format('truetype');
+}
+
+article img{
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px 0 var(--color-base-300);
+}
+
+.disapearable{
+    transition: opacity 1 ease-out;
+    transition: transform 1 ease-out;
+    opacity : 1;
+    transform: translate(0, 0); 
+}
+
+.disapear{
+    opacity: 0;
+    transform: translate(0, -5px); 
+    /* translating up 5px */
+}

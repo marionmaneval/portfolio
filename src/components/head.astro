@@ -1,0 +1,21 @@
+---
+
+---
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Marion Maneval Portfolio</title>
+    <script is:inline>
+        (function () {
+            const html = document.documentElement;
+            const params = new URLSearchParams(location.search);
+            const category = params.get('category');
+            let state = "category";
+            if (category === null) {
+                state = "index";
+            }
+            html.dataset.category = category;
+            html.dataset.state = state;          
+        })();
+    </script>
+</head>

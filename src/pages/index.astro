@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/base.astro";
+import CardGrid from "../components/artwork-card-grid.astro"
+
+import { getEntry, render} from "astro:content";
+const entry = await getEntry("pages", "index");
+if (!entry) throw new Error("Missing content: src/content/pages/index.md");
+const { Content : IndexContent } = await render(entry);
+---
+
+<Base is_link={false}>
+  <div id="index-content">
+    <IndexContent/>
+  </div>
+  <CardGrid/>
+</Base>

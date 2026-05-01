@@ -1,0 +1,38 @@
+---
+import "../assets/app.css";
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  artwork: CollectionEntry<"artworks">;
+};
+
+const { artwork } = Astro.props as Props;
+---
+
+<a
+    class:list={[
+        "artwork-card card",
+        `${artwork.data.category}-category`,
+        "hidden",
+    ]}
+    data-category={artwork.data.category}
+    data-id={artwork.id}
+    data-date={artwork.data.date}
+    href={`/artworks/${artwork.id}/?category=${artwork.data.category}`} 
+    id=`${artwork.id}`>
+    <div class="transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md">
+        <div 
+            class="card-body aspect-square bg-center bg-cover rounded-md shadow-xs shadow-base-300" 
+            style=`background-image:url(${artwork.data.coverImage})`>
+            <h2 class="card-title">{artwork.data.title}</h2>
+            <p class="text-sm opacity-70">{artwork.data.date.toISOString().slice(0, 10)}</p>
+            {artwork.data.tags?.length ? (
+                <div class="mt-2 flex flex-wrap gap-2">
+                {artwork.data.tags.map((tag) => (
+                    <span class="badge badge-outline">{tag}</span>
+                ))}
+                </div>
+            ) : null}
+        </div>
+    </div>
+</a>

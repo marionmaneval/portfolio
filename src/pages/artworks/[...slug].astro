@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/base.astro"
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const artworks = await getCollection("artworks");
+
+  return artworks.map((entry) => ({
+    // catch-all route expects string[] for nested paths
+    params: { slug: entry.id }, //.split("/") },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base is_link={true}>
+  <h1 class="mt-4 text-4xl font-bold">{entry.data.title}</h1>
+  <p class="mt-1 opacity-70">{entry.data.date.toISOString().slice(0, 10)}</p>
+  <article class="prose prose-neutral mt-8 max-w-none">
+    <Content/>
+  </article>
+</Base>
+
+

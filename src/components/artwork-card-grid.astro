@@ -1,0 +1,19 @@
+---
+import Card from '../components/artwork-card.astro';
+import { getCollection } from "astro:content";
+
+const artworks = (await getCollection("artworks"))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<div class="py-2">
+    <section id="artwork-grid" class="grid gap-4 grid-cols-3">
+        {artworks.map((artwork_entry) => (
+        <Card artwork={artwork_entry}/>
+        ))}
+    </section>
+</div>
+
+
+<!-- <script type="module" src={Astro.resolve("../assets/js/autoanimate-grid.ts")}></script> -->

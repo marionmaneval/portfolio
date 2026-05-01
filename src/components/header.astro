@@ -1,0 +1,30 @@
+---
+import "../assets/app.css";
+import CategoryButton from "./category-button.astro"
+import TopBand from "./top-band.astro"
+const { is_link = false} = Astro.props;
+const show_admin_button = import.meta.env.DEV; // true when `astro dev`, false when `astro build`
+---
+
+<header>
+    <TopBand is_link={is_link}/>
+    <div style="font-family: brogi" class="pl-50 navbar bg-base-100 text-base-content">
+        <div class="navbar-center w-full">
+            <ul class="menu menu-horizontal flex w-full items-center text-2xl gap-1 pl-0 -m-2">
+                <CategoryButton slug="textiles" is_link={is_link}/>•
+                <CategoryButton slug="dessins" is_link={is_link}/>•
+                <CategoryButton slug="photographie" is_link={is_link}/>•
+                <CategoryButton slug="divers" is_link={is_link}/>•
+                <CategoryButton slug="contact" is_link={is_link}/>
+                {show_admin_button &&
+                    (<li class="grow"></li>
+                    <CategoryButton
+                        slug="admin" 
+                        is_link={true}
+                    />)
+                }
+            </ul>
+        </div>
+    </div>
+</header>
+

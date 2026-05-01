@@ -1,0 +1,68 @@
+---
+const {is_link = false} = Astro.props;
+const button_class_list : string[] = [
+    "inline-block cursor-pointer",
+    "rounded-l-full rounded-r-full",
+    "-ml-6 px-6 py-4",
+    // smooth hover animation
+    "transition-all duration-500 ease-out",
+    // start with no frosting
+    "bg-transparent",
+    "backdrop-blur-0",
+    // frosting on hover (tweak color/opacity to taste)
+    "hover:bg-base-100/2",
+    "hover:backdrop-blur-2xl",
+    // "hover:blur-md",
+    // optional extras for nicer glass feel
+    "outline-base-100/0",
+    "hover:outline hover:outline-base-100/15",
+    "hover:shadow-lg",
+    "hover:-translate-y-0.5"
+];
+const header_class_list : string[] = [
+    "text-5xl text-base-100 font-bold",
+    "hover:text-shadow-lg hover:text-shadow-secondary",
+    "transition-shadow duration-500 ease-out"
+];
+---
+
+<div id="index-button-container"
+    class:list={[
+        "transition-all duration-800 ease-in-out",
+    ]}>
+    { !is_link ? 
+    <button 
+        id="index-button" 
+        type="button"
+        class:list={button_class_list}>
+        <h1 class:list={header_class_list}>
+            Marion Maneval
+        </h1>
+    </button>
+    :
+    <a id="index-button" 
+        type="button"
+        class:list={button_class_list}
+        href="/">
+        <h1 class:list={header_class_list}>
+            Marion Maneval
+        </h1>
+    </a>   
+    } 
+</div>
+
+<style>
+    html[data-state="category"] #index-button-container{
+        transform: scale(0.5);
+        transform-origin: center left;
+        margin-top: 0;
+    }
+    html[data-state="index"] #index-button-container{
+        margin-top: 25vh;
+    }
+</style>
+
+<script>
+  import "../assets/js/buttons";
+</script>
+

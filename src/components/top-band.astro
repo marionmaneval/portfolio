@@ -1,0 +1,30 @@
+---
+import IndexButton from "./index-button.astro"
+const { is_link = false } = Astro.props;
+---
+
+<div
+    style="font-family:against;" 
+    id = "top-band"
+    class:list={{
+    "bg-[url(/src/assets/images/arriereplan.png)]" : true,
+    "pl-50 w-full bg-cover flex justify-left items-center" : true,
+    "transition-[height] duration-800 ease-in-out":true,
+    }}>
+    <IndexButton is_link={is_link}/>
+</div>
+
+<style is:global>
+    html[data-state="index"] #top-band{
+        height : 50vh;
+    }
+    html[data-state="category"] #top-band{
+        height : 8vh;
+    }
+    /* #top-band{
+        height : 50vh;
+    }
+    #top-band.top-band-small{
+        height : 6vh;
+    } */
+</style>
