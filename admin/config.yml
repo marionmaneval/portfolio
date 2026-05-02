@@ -1,0 +1,49 @@
+local_backend: true
+
+backend:
+  name: proxy
+  proxy_url: 'http://localhost:8081/api/v1'
+  branch: main
+
+media_folder: "public/images" # Emplacement où les fichiers seront stockés dans le dépôt
+public_folder: "/images/" # L'attribut src pour les médias téléchargés
+
+collections:
+  - name: "artworks" # Utilisé dans les routes, par exemple, /admin/collections/blog
+    label: "Artworks" # Utilisé dans l'UI
+    folder: "src/content/artworks" # Chemin d'accès au dossier dans lequel les documents sont conservés
+    slug: "{{slug}}"
+    format: "frontmatter"
+    extension: "md"
+    create: true # Permettre aux utilisateurs de créer de nouveaux documents dans cette collection
+    fields: # Les champs de chaque document, généralement en tête de page
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Date de publication", name: "date", widget: "datetime" }
+      # options below must match categories defined in content.config.js
+      - { label: "Catégorie", name: "category", widget: "select", options: ["divers", "textiles", "dessins", "photographie"]}
+      - { label: "Image mise en avant", name: "coverImage", widget: "image", required: false }
+      - { label: "Tags", name: "tags", widget: "list"}
+      - { label: "Brouillon", name: "draft", widget: "boolean" , required: false }
+      - { label: "Corps", name: "body", widget: "markdown"}
+  - name: "singletons"
+    label: "Pages (one-offs)"
+    files:
+      - name: "index"
+        label: "Page d'accueil"
+        file: "src/content/pages/index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - name: "contact"
+        label: "Page de contact"
+        file: "src/content/pages/contact.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string", required: false }
+          - { label: "Liens", name: "links", widget: "list", 
+              fields: 
+              [
+                {label: "Nom de la Marque", "name" : "brand", "widget" : string},
+                {label: "URL du lien", "name" : "link", "widget" : string},
+              ]
+            }
+          - { label: "Body", name: "body", widget: "markdown" }

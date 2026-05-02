@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="fr"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Marion Maneval Portfolio</title><script>
+        (function () {
+            const html = document.documentElement;
+            const params = new URLSearchParams(location.search);
+            const category = params.get('category');
+            let state = "category";
+            if (category === null) {
+                state = "index";
+            }
+            html.dataset.category = category;
+            html.dataset.state = state;          
+        })();
+    </script><link rel="stylesheet" href="/_astro/index.DXwXZqlj.css">
+<style>html[data-state=category] #index-button-container[data-astro-cid-ru6vzgr5]{transform:scale(.5);transform-origin:center left;margin-top:0}html[data-state=index] #index-button-container[data-astro-cid-ru6vzgr5]{margin-top:25vh}html[data-state=index] #top-band{height:50vh}html[data-state=category] #top-band{height:8vh}
+</style><script type="module" src="/_astro/hoisted.CK23Bgz8.js"></script></head><body class="min-h-screen bg-base-100"> <header> <div style="font-family:against;" id="top-band" class="bg-[url(/src/assets/images/arriereplan.png)] pl-50 w-full bg-cover flex justify-left items-center transition-[height] duration-800 ease-in-out"> <div id="index-button-container" class="transition-all duration-800 ease-in-out" data-astro-cid-ru6vzgr5> <button id="index-button" type="button" class="inline-block cursor-pointer rounded-l-full rounded-r-full -ml-6 px-6 py-4 transition-all duration-500 ease-out bg-transparent backdrop-blur-0 hover:bg-base-100/2 hover:backdrop-blur-2xl outline-base-100/0 hover:outline hover:outline-base-100/15 hover:shadow-lg hover:-translate-y-0.5" data-astro-cid-ru6vzgr5> <h1 class="text-5xl text-base-100 font-bold hover:text-shadow-lg hover:text-shadow-secondary transition-shadow duration-500 ease-out" data-astro-cid-ru6vzgr5>
+Marion Maneval
+</h1> </button> </div>   </div>  <div style="font-family: brogi" class="pl-50 navbar bg-base-100 text-base-content"> <div class="navbar-center w-full"> <ul class="menu menu-horizontal flex w-full items-center text-2xl gap-1 pl-0 -m-2"> <li> <button class="py-1 px-2 category-button transition-all duration-500 hover:-translate-y-0.5" id="textiles-button" data-collapse-on-click="true" data-category="textiles" type="button">textiles</button> </li>  •
+<li> <button class="py-1 px-2 category-button transition-all duration-500 hover:-translate-y-0.5" id="dessins-button" data-collapse-on-click="true" data-category="dessins" type="button">dessins</button> </li>  •
+<li> <button class="py-1 px-2 category-button transition-all duration-500 hover:-translate-y-0.5" id="photographie-button" data-collapse-on-click="true" data-category="photographie" type="button">photographie</button> </li>  •
+<li> <button class="py-1 px-2 category-button transition-all duration-500 hover:-translate-y-0.5" id="divers-button" data-collapse-on-click="true" data-category="divers" type="button">divers</button> </li>  •
+<li> <button class="py-1 px-2 category-button transition-all duration-500 hover:-translate-y-0.5" id="contact-button" data-collapse-on-click="true" data-category="contact" type="button">contact</button> </li>    </ul> </div> </div> </header> <main style="font-family: brogi text-xl-1" class="px-50 text-red-950">  <div id="index-content"> <p>Les développements les plus récents de ma pratique artistique
+ont porté vers une exploration de l’art textile et de champs adjacents,
+notamment inspirée par des recherches relatives à l’histoire du vêtement.
+J’ai ainsi mené des expérimentations autour de la broderie, de la teinture,
+du moulage (en tant que technique de modélisme), allant jusqu’à me lancer
+dans quelques tentatives de produire un « bio-textile ».</p>
+<p>Ces recherches théoriques comme plastiques m’ont permis de m’assurer de ma
+préférence pour la couture et la spécificité des gestes que celle-ci engage
+en comparaison d’autres techniques artistiques : coudre implique de manipuler
+un matériau fluide, parfois instable, souvent organique, de le mouiller, de
+le chauffer pour lui imprimer un mouvement, une forme, puis de le découper,
+de le déchirer, de le poindre, de le suturer. La dimension sensible du textile
+est d’autant plus manifeste qu’il est indéniablement attaché au vêtement,
+lequel entretient les plus étroits rapports avec le corps.</p> </div> <div class="py-2"> <section id="artwork-grid" class="grid gap-4 grid-cols-3"> <a class="artwork-card card divers-category hidden" data-category="divers" data-id="test.md" data-date="Fri May 01 2026 16:02:00 GMT+0000 (Coordinated Universal Time)" href="/artworks/test.md/?category=divers" id="test.md"> <div class="transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md"> <div class="card-body aspect-square bg-center bg-cover rounded-md shadow-xs shadow-base-300" style="background-image:url(/images/DSC_4518.png)"> <h2 class="card-title">Test</h2> <p class="text-sm opacity-70">2026-05-01</p> <div class="mt-2 flex flex-wrap gap-2"> <span class="badge badge-outline">test</span> </div> </div> </div> </a> </section> </div> <!-- <script type="module" src={Astro.resolve("../assets/js/autoanimate-grid.ts")}></script> -->  <!-- The content of the page using the layous, is added here in this slot --> </main> </body></html>
