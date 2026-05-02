@@ -1,4 +1,4 @@
-name: Build & Deploy Astro to GitHub Pages (branch: pages)
+name: "Build & Deploy Astro to GitHub Pages (branch: pages)"
 
 on:
   push:
