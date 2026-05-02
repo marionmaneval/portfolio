@@ -6,7 +6,7 @@ backend:
   branch: main
 
 media_folder: "public/images" # Emplacement où les fichiers seront stockés dans le dépôt
-public_folder: "/public/images" # L'attribut src pour les médias téléchargés
+public_folder: "/images/" # L'attribut src pour les médias téléchargés
 
 collections:
   - name: "artworks" # Utilisé dans les routes, par exemple, /admin/collections/blog
